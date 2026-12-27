@@ -15,7 +15,6 @@ def render_topbar(
     """Render the consistent top header bar inside the main workspace."""
     safe_title = html.escape(title)
     safe_desc = html.escape(description)
-
     col_left, col_right = st.columns([3.2, 1.5], vertical_alignment="center")
     with col_left:
         st.markdown(
@@ -76,12 +75,13 @@ def render_feature_card(
     """Render a Home page feature card with hover styling and clickable navigation."""
     safe_title = html.escape(title)
     safe_desc = html.escape(description)
+    safe_icon = html.escape(html.unescape(icon_glyph))
 
     st.markdown(
         f"""
         <div class="rx-feature-card">
             <div>
-                <div class="rx-feature-icon-box">{icon_glyph}</div>
+                <div class="rx-feature-icon-box">{safe_icon}</div>
                 <div class="rx-feature-title">{safe_title}</div>
                 <p class="rx-feature-desc">{safe_desc}</p>
             </div>

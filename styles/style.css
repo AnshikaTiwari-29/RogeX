@@ -903,3 +903,39 @@ section.main div.stDownloadButton > button:hover {
         flex: 1 1 100% !important;
     }
 }
+
+
+.rx-topbar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+/* Keyboard accessibility */
+button:focus-visible,
+a:focus-visible,
+input:focus-visible,
+textarea:focus-visible,
+select:focus-visible {
+    outline: 3px solid var(--rx-teal);
+    outline-offset: 2px;
+}
+
+/* Prevent long content from overflowing */
+.rx-msg-body,
+.rx-feature-desc,
+.rx-topbar-desc {
+    overflow-wrap: anywhere;
+}
+
+/* Respect reduced-motion preferences */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+    }
+}
